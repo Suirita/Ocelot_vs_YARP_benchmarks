@@ -1,0 +1,47 @@
+{
+  "Routes": [
+    {
+      "Key": "a",
+      "DownstreamPathTemplate": "/api/a/data",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/a/data",
+      "UpstreamHttpMethod": [
+        "GET"
+      ]
+    },
+    {
+      "Key": "b",
+      "DownstreamPathTemplate": "/api/b/data",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/api/b/data",
+      "UpstreamHttpMethod": [
+        "GET"
+      ]
+    }
+  ],
+  "Aggregates": [
+    {
+      "RouteKeys": [
+        "a",
+        "b"
+      ],
+      "UpstreamPathTemplate": "/aggregation",
+      "Aggregator": "SimpleAggregator"
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5004"
+  }
+}
